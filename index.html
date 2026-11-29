@@ -617,17 +617,21 @@ main p{
   }
 }
 
-/* CLIENT TESTIMONIALS */
-.testimonials-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:34px}
-.testimonial-card{height:100%;padding:26px;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 28px rgba(16,43,80,.06)}
-.testimonial-stars{color:#e9a83a;letter-spacing:2px;font-size:16px;margin-bottom:12px}
-.testimonial-card blockquote{font-size:15px;line-height:1.8;color:var(--dark);text-align:left;white-space:pre-line}
-.testimonial-author{margin-top:18px;padding-top:14px;border-top:1px solid var(--border);font-weight:800;color:var(--navy)}
-.testimonial-date{font-size:12px;color:var(--gray);font-weight:500}
-.testimonials-action{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:30px}
+/* CLIENT TESTIMONIALS — compact horizontal review carousel */
+.testimonial-marquee{overflow:hidden;position:relative;width:100%;margin-top:30px;padding:8px 0 22px}
+.testimonials-grid{display:flex;align-items:stretch;gap:16px;width:max-content;margin:0;animation:reviewMarquee 58s linear infinite}
+.testimonial-marquee:hover .testimonials-grid,.testimonial-marquee:focus-within .testimonials-grid{animation-play-state:paused}
+.testimonial-card{display:flex;flex-direction:column;flex:0 0 300px;width:300px;min-height:190px;padding:19px 20px;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 8px 22px rgba(16,43,80,.06)}
+.testimonial-stars{color:#e9a83a;letter-spacing:1.5px;font-size:12px;font-weight:800;margin-bottom:9px}
+.testimonial-card blockquote{font-size:13px;line-height:1.6;color:var(--dark);text-align:left;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.testimonial-author{margin-top:auto;padding-top:12px;font-size:13px;font-weight:800;color:var(--navy)}
+.testimonial-date{font-size:11px;color:var(--gray);font-weight:500}
+@keyframes reviewMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.testimonials-action{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:22px}
 .testimonials-action .btn-outline{border-color:var(--navy);color:var(--navy);background:#fff}
 .testimonials-action .btn-outline:hover{background:var(--light)}
-@media(max-width:760px){.testimonials-grid{grid-template-columns:1fr}.testimonial-card{padding:21px}}
+@media(max-width:760px){.testimonial-card{flex-basis:270px;width:270px;min-height:200px;padding:16px}.testimonial-marquee{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){.testimonials-grid{animation:none;flex-wrap:wrap;width:100%}}
 </style>
 </head>
 <body>
@@ -888,8 +892,10 @@ main p{
       <h2 class="section-title">What Our Clients Say</h2>
       <p class="section-subtitle">Feedback shared by clients about their experience with JPSSRC's research and statistical services.</p>
     </div>
-    <div class="testimonials-grid" id="testimonialsGrid" aria-live="polite">
-      <p class="section-subtitle">Loading client testimonials…</p>
+    <div class="testimonial-marquee">
+      <div class="testimonials-grid" id="testimonialsGrid" aria-live="polite">
+        <p class="section-subtitle">Loading client testimonials…</p>
+      </div>
     </div>
     <div class="testimonials-action">
       <a class="btn btn-gold" href="https://www.facebook.com/profile.php?id=61566920926546&amp;sk=reviews" target="_blank" rel="noopener">JPSSRC Facebook Reviews ↗</a>
@@ -1180,6 +1186,9 @@ main p{
       const entries=await Promise.all(files.map(async file=>{const res=await fetch(file.download_url);if(!res.ok)return null;const src=await res.text();const body=src.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);if(!body)return null;return {meta:body[1],body:body[2],file};}));
       const valid=entries.filter(Boolean).sort((a,b)=>Number(frontmatter(a.meta,'display_order')||999)-Number(frontmatter(b.meta,'display_order')||999));
       target.innerHTML=valid.length?valid.map(render).join(''):'<p class="section-subtitle">'+emptyText+'</p>';
+      if(path==='testimonials'&&valid.length>1){
+        [...target.children].forEach(card=>{const clone=card.cloneNode(true);clone.setAttribute('aria-hidden','true');target.appendChild(clone);});
+      }
       observeReveals();
     }catch(err){target.innerHTML='<p class="section-subtitle">Content is temporarily unavailable. Please check back later.</p>';console.error('JPSSRC content loader:',err);}
   }
