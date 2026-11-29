@@ -1205,7 +1205,7 @@ main p{
   const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const frontmatter=(src,key)=>{const m=src.match(new RegExp('^'+key+':\\s*(.*)$','m'));return m?m[1].trim().replace(/^["']|["']$/g,''):'';};
   async function loadCollection(path,render,emptyText){
-    const target=document.getElementById(path==='core-team'?'coreTeamGrid':path==='testimonials'?'testimonialsGrid':'recentActivitiesGrid');if(!target)return;
+    const target=document.getElementById(path==='core-team'?'coreTeamGrid':path==='experts'?'expertsGrid':path==='testimonials'?'testimonialsGrid':'recentActivitiesGrid');if(!target)return;
     try{
       const response=await fetch('https://api.github.com/repos/jpssrc2021/jpssrc-website/contents/content/'+path+'?ref=main',{headers:{Accept:'application/vnd.github+json'}});
       if(!response.ok)throw new Error('Collection unavailable');
