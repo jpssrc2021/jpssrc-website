@@ -624,7 +624,9 @@ main p{
 .testimonial-card blockquote{font-size:15px;line-height:1.8;color:var(--dark);text-align:left;white-space:pre-line}
 .testimonial-author{margin-top:18px;padding-top:14px;border-top:1px solid var(--border);font-weight:800;color:var(--navy)}
 .testimonial-date{font-size:12px;color:var(--gray);font-weight:500}
-.testimonials-action{display:flex;justify-content:center;margin-top:30px}
+.testimonials-action{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:30px}
+.testimonials-action .btn-outline{border-color:var(--navy);color:var(--navy);background:#fff}
+.testimonials-action .btn-outline:hover{background:var(--light)}
 @media(max-width:760px){.testimonials-grid{grid-template-columns:1fr}.testimonial-card{padding:21px}}
 </style>
 </head>
@@ -890,7 +892,8 @@ main p{
       <p class="section-subtitle">Loading client testimonials…</p>
     </div>
     <div class="testimonials-action">
-      <a class="btn btn-outline" href="https://www.facebook.com/profile.php?id=61566920926546&amp;sk=reviews" target="_blank" rel="noopener">Read More Reviews on Facebook ↗</a>
+      <a class="btn btn-gold" href="https://www.facebook.com/profile.php?id=61566920926546&amp;sk=reviews" target="_blank" rel="noopener">JPSSRC Facebook Reviews ↗</a>
+      <a class="btn btn-outline" href="https://www.facebook.com/JPSSRCMJER/reviews/?id=100076579142968&amp;sk=reviews" target="_blank" rel="noopener">MJER Facebook Reviews ↗</a>
     </div>
   </div>
 </section>
