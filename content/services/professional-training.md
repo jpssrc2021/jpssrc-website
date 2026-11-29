@@ -1,7 +1,7 @@
 ---
-title: "Professional Training"
-category: "Training and Professional Development"
-description: "Short-term training programs, seminars, workshops, and masterclass sessions led by distinguished international experts."
+title: "Feasibility Study Consultancy"
+category: "Feasibility Study Services"
+description: "Consultancy support for the preparation and development of feasibility studies."
 display_order: 3
 ---
-Short-term training programs, seminars, workshops, and masterclass sessions led by distinguished international experts.
+Consultancy support for the preparation and development of feasibility studies.
