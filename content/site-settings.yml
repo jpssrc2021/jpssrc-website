@@ -1,20 +1,24 @@
-site_name: "DR.JPS Statistical and Research Consultancy"
-short_name: "JPSSRC"
-tagline: "Empowering Societal Growth through a Knowledge-Sharing Platform"
-logo: "/logo.png"
+site_name: DR.JPS Statistical and Research Consultancy
+short_name: JPSSRC
+tagline: Empowering Societal Growth through a Knowledge-Sharing Platform
+logo: /uploads/refined-jpssrc-consultancy-logo.png
 primary_color: "#102b50"
 secondary_color: "#1769aa"
 accent_color: "#e9a83a"
-hero_eyebrow: "Research • Consultancy • Publishing"
-hero_heading: "Empowering Societal Growth through a"
-hero_highlight: "Knowledge-Sharing"
-hero_description: "DR.JPS Statistical and Research Consultancy (JPSSRC) is committed to advancing research excellence, innovation, professional growth, and evidence-based development through collaborative partnerships and knowledge-sharing initiatives."
-hero_button_text: "Explore Our Services"
+hero_eyebrow: Research • Consultancy • Publishing
+hero_heading: Empowering Societal Growth through a
+hero_highlight: Knowledge-Sharing
+hero_description: DR.JPS Statistical and Research Consultancy (JPSSRC) is
+  committed to advancing research excellence, innovation, professional growth,
+  and evidence-based development through collaborative partnerships and
+  knowledge-sharing initiatives.
+hero_button_text: Explore Our Services
 hero_button_link: "#services"
-hero_secondary_text: "Discover JPSSRC"
+hero_secondary_text: Discover JPSSRC
 hero_secondary_link: "#about"
-contact_email: "jpssrc2021@gmail.com"
-contact_number: "+63 977-883-3026"
-address: "Purok 2, Brgy. Pagsangahan, Basud, Camarines Norte, Region V-Bicol, Philippines 4608"
-frontier_url: "https://sites.google.com/view/frontierliteraryjournal/home"
-footer_text: "JPSSRC | Established 2021"
+contact_email: jpssrc2021@gmail.com
+contact_number: +63 977-883-3026
+address: Purok 2, Brgy. Pagsangahan, Basud, Camarines Norte, Region V-Bicol,
+  Philippines 4608
+frontier_url: https://sites.google.com/view/frontierliteraryjournal/home
+footer_text: JPSSRC | Established 2022
