@@ -1,7 +1,7 @@
 ---
-title: "Institutional Development"
-category: "Institutional and University Services"
-description: "Research capacity building, research program development, institutional improvement, and data-driven planning."
-display_order: 4
+title: "Barangay Planning and Compliance Services"
+category: "LGU and Barangay Services"
+description: "Support services related to barangay planning and compliance."
+display_order: 1
 ---
-Research capacity building, research program development, institutional improvement, and data-driven planning.
+Support services related to barangay planning and compliance.
