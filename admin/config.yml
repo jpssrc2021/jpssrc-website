@@ -151,6 +151,9 @@ collections:
     fields:
       - { label: "Program Title", name: "title", widget: "string" }
       - { label: "Program Type", name: "program_type", widget: "string", required: false }
+      - { label: "Program Status", name: "status", widget: "select", options: ["Upcoming", "Ongoing", "Archived"], default: "Upcoming", required: false }
+      - { label: "Local Registration Fee", name: "local_fee", widget: "string", required: false }
+      - { label: "International Registration Fee", name: "international_fee", widget: "string", required: false }
       - { label: "Featured Image / Poster", name: "image", widget: "image", required: false }
       - { label: "Registration Link", name: "registration_link", widget: "string", required: false }
       - { label: "Display Order", name: "display_order", widget: "number", value_type: "int", required: false }
