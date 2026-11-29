@@ -1,7 +1,7 @@
 ---
-title: "Knowledge-Sharing Initiatives"
+title: "Public Opinion, Market, and Community Research Services"
 category: "Other"
-description: "Collaborative programs, international linkages, and multidisciplinary learning opportunities."
-display_order: 5
+description: "Research services focused on public opinion, markets, and communities."
+display_order: 6
 ---
-Collaborative programs, international linkages, and multidisciplinary learning opportunities.
+Research services focused on public opinion, markets, and communities.
