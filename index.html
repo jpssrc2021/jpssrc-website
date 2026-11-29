@@ -587,6 +587,35 @@ footer p{color:#c6d4e3;margin:5px;font-size:12px}
   nav#siteNav{flex:1 1 auto;justify-content:flex-end;gap:clamp(7px,.75vw,12px);min-width:0}
   nav#siteNav a{font-size:11px;white-space:nowrap;padding-left:0;padding-right:0}
 }
+
+/* TYPOGRAPHY BALANCE: centered headings, justified body copy */
+main p{
+  text-align:justify;
+  text-justify:inter-word;
+  text-align-last:auto;
+  line-height:1.8;
+}
+.section-heading,
+.section-heading p,
+.section-subtitle,
+.hero p{
+  text-align:center;
+}
+.highlight p,
+.about-text p{
+  text-align:justify;
+}
+@media(max-width:760px){
+  main p{
+    text-align:left;
+    line-height:1.75;
+  }
+  .section-heading p,
+  .section-subtitle,
+  .hero p{
+    text-align:center;
+  }
+}
 </style>
 </head>
 <body>
