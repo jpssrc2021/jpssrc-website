@@ -1,569 +1,944 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="DR.JPS Statistical and Research Consultancy (JPSSRC) - Research, Publishing, Consultancy and Professional Development.">
+<meta name="description" content="DR.JPS Statistical and Research Consultancy (JPSSRC) — Research, Publishing, Consultancy and Professional Development.">
+<meta name="theme-color" content="#102b50">
 <title>DR.JPS Statistical and Research Consultancy | JPSSRC</title>
 
 <style>
 :root {
-  --navy: #102b50;
-  --blue: #1769aa;
-  --light: #edf5fc;
-  --gold: #e9a83a;
-  --dark: #17283e;
-  --gray: #64748b;
-  --white: #ffffff;
+  --navy:#102b50;
+  --navy-deep:#091d35;
+  --blue:#1769aa;
+  --blue-bright:#2d8bd3;
+  --light:#edf5fc;
+  --gold:#e9a83a;
+  --gold-light:#f6c76e;
+  --dark:#17283e;
+  --gray:#64748b;
+  --white:#ffffff;
+  --border:#dce6f0;
+  --shadow:0 16px 45px rgba(16,43,80,.10);
+  --radius:16px;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  font-family:Inter,"Segoe UI",Arial,Helvetica,sans-serif;
+  color:var(--dark);
+  line-height:1.7;
+  background:#fff;
+  overflow-x:hidden;
+}
+body.menu-open{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1160px,calc(100% - 48px));margin:0 auto}
 
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  color: var(--dark);
-  line-height: 1.7;
+.reading-progress{
+  position:fixed;inset:0 auto auto 0;height:3px;width:0;
+  background:var(--gold);z-index:1001;transition:width .08s linear;
 }
 
-a { text-decoration: none; }
-
-header {
-  background: white;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:1000;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 2px 18px rgba(10,35,65,.07);
+  border-bottom:1px solid rgba(220,230,240,.75);
 }
-
-.navbar {
-  max-width: 1200px;
-  margin: auto;
-  padding: 15px 25px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+.navbar{
+  width:min(1240px,calc(100% - 40px));
+  min-height:82px;margin:auto;
+  display:flex;align-items:center;justify-content:space-between;gap:28px;
 }
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--navy);
-  font-weight: bold;
+.brand{display:flex;align-items:center;gap:12px;color:var(--navy);flex-shrink:0}
+.brand img{width:52px;height:52px;object-fit:contain}
+.brand-name{font-size:16px;line-height:1.25;font-weight:800;letter-spacing:-.25px}
+.brand-name small{
+  display:block;margin-top:4px;font-size:10px;
+  color:var(--blue);letter-spacing:3px;font-weight:800;
 }
-
-.brand img {
-  width: 55px;
-  height: 55px;
-  object-fit: contain;
+nav{display:flex;align-items:center;gap:clamp(12px,1.8vw,25px)}
+nav a{
+  position:relative;padding:8px 0;color:var(--dark);
+  font-size:13px;font-weight:750;transition:color .25s ease;
 }
-
-.brand-name { font-size: 17px; line-height: 1.3; }
-.brand-name small {
-  display: block;
-  font-size: 11px;
-  color: var(--blue);
-  letter-spacing: 2px;
+nav a::after{
+  content:"";position:absolute;left:0;bottom:2px;
+  width:0;height:2px;background:var(--gold);
+  transition:width .25s ease;
 }
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 20px;
+nav a:hover,nav a.active{color:var(--blue)}
+nav a:hover::after,nav a.active::after{width:100%}
+.menu-toggle{
+  display:none;width:44px;height:44px;
+  border:1px solid var(--border);border-radius:10px;
+  background:#fff;color:var(--navy);cursor:pointer;
+  align-items:center;justify-content:center;
 }
-
-nav a {
-  color: var(--dark);
-  font-size: 13px;
-  font-weight: bold;
+.menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{
+  display:block;width:19px;height:2px;background:currentColor;
+  border-radius:3px;transition:transform .25s ease,top .25s ease,opacity .2s ease;
 }
-
-nav a:hover { color: var(--blue); }
-
-.hero {
-  background: linear-gradient(120deg, #102b50, #1769aa);
-  color: white;
-  padding: 110px 25px;
-  text-align: center;
+.menu-toggle span{position:relative}
+.menu-toggle span::before,.menu-toggle span::after{
+  content:"";position:absolute;left:0;
 }
+.menu-toggle span::before{top:-6px}
+.menu-toggle span::after{top:6px}
+.menu-toggle[aria-expanded="true"] span{background:transparent}
+.menu-toggle[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
 
-.hero-content { max-width: 900px; margin: auto; }
-
-.hero .eyebrow {
-  color: #f5c66f;
-  letter-spacing: 3px;
-  font-size: 13px;
-  font-weight: bold;
+/* HERO */
+.hero{
+  position:relative;isolation:isolate;min-height:660px;
+  display:grid;place-items:center;overflow:hidden;
+  padding:110px 24px 120px;color:white;text-align:center;
+  background:linear-gradient(118deg,#0c2443 0%,#123d6a 48%,#1769aa 100%);
 }
-
-.hero h1 {
-  font-size: clamp(32px, 5vw, 55px);
-  line-height: 1.2;
-  margin: 20px 0;
+.hero::before,.hero::after{
+  content:"";position:absolute;z-index:-1;border-radius:50%;
+  pointer-events:none;filter:blur(1px);
 }
-
-.hero p {
-  max-width: 750px;
-  margin: auto;
-  color: #e3edf8;
-  font-size: 17px;
+.hero::before{
+  width:560px;height:560px;right:-150px;top:-190px;
+  border:1px solid rgba(255,255,255,.17);
+  box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.02);
+  animation:orbit 24s linear infinite;
 }
-
-.btn {
-  display: inline-block;
-  background: var(--gold);
-  color: var(--navy);
-  padding: 13px 27px;
-  margin-top: 30px;
-  border-radius: 5px;
-  font-weight: bold;
+.hero::after{
+  width:430px;height:430px;left:-180px;bottom:-240px;
+  border:1px solid rgba(246,199,110,.28);
+  box-shadow:0 0 0 30px rgba(246,199,110,.035),0 0 0 65px rgba(246,199,110,.025);
+  animation:orbit 30s linear infinite reverse;
 }
-
-section { padding: 75px 25px; }
-
-.container { max-width: 1120px; margin: auto; }
-
-.section-title {
-  text-align: center;
-  color: var(--navy);
-  font-size: 32px;
-  margin-bottom: 15px;
+.hero-glow{
+  position:absolute;z-index:-1;width:420px;height:420px;
+  border-radius:50%;background:rgba(64,153,225,.22);
+  filter:blur(85px);left:50%;top:40%;
+  transform:translate(-50%,-50%);
+  animation:glow 7s ease-in-out infinite alternate;
 }
-
-.section-subtitle {
-  text-align: center;
-  max-width: 750px;
-  margin: 0 auto 40px;
-  color: var(--gray);
+.hero-content{max-width:960px;position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  color:var(--gold-light);font-size:12px;font-weight:850;
+  letter-spacing:4px;text-transform:uppercase;
+  animation:rise .8s .05s both;
 }
-
-.about-grid, .vision-grid, .contact-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 35px;
-  align-items: start;
+.eyebrow::before,.eyebrow::after{
+  content:"";width:25px;height:1px;background:currentColor;opacity:.8;
 }
-
-.about-text p { margin-bottom: 15px; }
-
-.highlight {
-  background: var(--light);
-  border-left: 5px solid var(--gold);
-  padding: 25px;
-  border-radius: 5px;
+.hero h1{
+  max-width:940px;margin:25px auto 22px;
+  font-size:clamp(38px,6vw,72px);
+  line-height:1.08;letter-spacing:-2.2px;font-weight:850;
+  text-wrap:balance;animation:rise .9s .18s both;
 }
-
-.highlight h3 { color: var(--navy); margin-bottom: 10px; }
-
-.light-section { background: #f4f8fc; }
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+.hero h1 em{color:var(--gold-light);font-style:normal}
+.hero p{
+  max-width:760px;margin:0 auto;color:#e2edf8;
+  font-size:clamp(15px,1.6vw,18px);line-height:1.9;
+  animation:rise .9s .32s both;
 }
-
-.card {
-  background: white;
-  padding: 28px;
-  border-radius: 9px;
-  box-shadow: 0 5px 20px rgba(16,43,80,.07);
-  border-top: 4px solid var(--blue);
+.hero-actions{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:14px;
+  margin-top:35px;animation:rise .9s .46s both;
 }
-
-.card .number {
-  font-size: 28px;
-  color: var(--gold);
-  font-weight: bold;
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:50px;padding:13px 25px;border-radius:8px;
+  font-size:14px;font-weight:800;border:1px solid transparent;
+  cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,
+  background .25s ease,color .25s ease;
 }
-
-.card h3 { color: var(--navy); margin: 10px 0; }
-.card p { color: var(--gray); font-size: 14px; }
-
-.credentials {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 15px;
-  margin-top: 30px;
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 25px rgba(0,0,0,.18)}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:#f5bd55}
+.btn-outline{
+  border-color:rgba(255,255,255,.55);color:#fff;
+  background:rgba(255,255,255,.06);
 }
-
-.credential {
-  background: white;
-  border: 1px solid #dce6f0;
-  padding: 15px 22px;
-  border-radius: 6px;
-  font-weight: bold;
-  color: var(--navy);
+.btn-outline:hover{background:rgba(255,255,255,.16)}
+.scroll-cue{
+  position:absolute;bottom:25px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  color:rgba(255,255,255,.7);font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;
 }
-
-.partners {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+.scroll-cue i{
+  width:20px;height:32px;border:1px solid rgba(255,255,255,.55);
+  border-radius:12px;position:relative;
 }
-
-.partner {
-  padding: 17px;
-  background: white;
-  border: 1px solid #e0e8f0;
-  border-radius: 6px;
-  font-size: 14px;
+.scroll-cue i::after{
+  content:"";position:absolute;left:8px;top:6px;width:2px;height:6px;
+  border-radius:2px;background:var(--gold-light);
+  animation:scrollDot 1.5s infinite;
 }
-
-.partner strong { color: var(--navy); display: block; }
-
-.journal-box {
-  background: var(--navy);
-  color: white;
-  padding: 45px;
-  text-align: center;
-  border-radius: 10px;
+.floating-dot{
+  position:absolute;width:7px;height:7px;border-radius:50%;
+  background:var(--gold-light);opacity:.75;
 }
+.dot-one{top:22%;left:12%;animation:float 5s ease-in-out infinite}
+.dot-two{right:14%;top:28%;width:11px;height:11px;animation:float 7s ease-in-out infinite reverse}
+.dot-three{right:22%;bottom:20%;animation:float 6s ease-in-out infinite}
 
-.journal-box h3 { font-size: 28px; margin-bottom: 15px; }
-.journal-box p { color: #dce8f5; }
-
-.contact-info p { margin-bottom: 15px; }
-
-.contact-info strong { color: var(--navy); }
-
-.contact-info a { color: var(--blue); }
-
-footer {
-  background: #0b1e35;
-  color: white;
-  padding: 35px 20px;
-  text-align: center;
-  font-size: 13px;
+/* GENERAL SECTIONS */
+section{padding:92px 24px}
+.section-heading{text-align:center;max-width:790px;margin:0 auto 48px}
+.section-kicker{
+  display:block;color:var(--blue);font-size:11px;font-weight:850;
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;
 }
-
-footer p { color: #c6d4e3; margin: 5px; }
-
-@media(max-width: 850px) {
-  .navbar { flex-direction: column; }
-  nav { flex-wrap: wrap; justify-content: center; gap: 12px; }
-  .cards, .partners { grid-template-columns: repeat(2, 1fr); }
+.section-title{
+  color:var(--navy);font-size:clamp(29px,3.5vw,40px);
+  line-height:1.2;letter-spacing:-.8px;
 }
+.section-subtitle{
+  max-width:750px;margin:14px auto 0;color:var(--gray);font-size:15px;
+}
+.light-section{background:#f4f8fc}
+.about-grid,.vision-grid,.contact-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:34px;align-items:stretch;
+}
+.about-text p{margin-bottom:17px;color:#45566b}
+.highlight{
+  position:relative;overflow:hidden;background:#f0f6fc;
+  border:1px solid #e1ebf5;border-left:4px solid var(--gold);
+  padding:30px;border-radius:12px;
+}
+.highlight h3{color:var(--navy);margin-bottom:13px;font-size:20px}
+.expertise-list{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;
+}
+.expertise-list li{
+  display:flex;align-items:center;gap:9px;color:#40546c;font-size:14px;
+}
+.expertise-list li::before{content:"✓";color:var(--blue);font-weight:900}
+.credentials{
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:12px;margin-top:35px;
+}
+.credential{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 18px;
+  border:1px solid var(--border);border-radius:999px;background:#fff;
+  color:var(--navy);font-size:12px;font-weight:800;
+  box-shadow:0 5px 15px rgba(16,43,80,.04);
+  transition:transform .25s ease,border-color .25s ease;
+}
+.credential:hover{transform:translateY(-4px);border-color:var(--gold)}
+.credential::before{content:"◆";color:var(--gold);font-size:9px}
+.vision-grid .highlight{
+  background:#fff;padding:34px;border-left-width:4px;
+  box-shadow:0 8px 28px rgba(16,43,80,.05);
+}
+.vision-grid .highlight p{color:#526176}
 
-@media(max-width: 600px) {
-  .about-grid, .vision-grid, .contact-grid,
-  .cards, .partners { grid-template-columns: 1fr; }
-  .hero { padding: 75px 20px; }
-  section { padding: 55px 20px; }
-  .brand-name { font-size: 14px; }
+/* SERVICE CARDS */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{
+  position:relative;min-height:245px;padding:30px 27px;background:#fff;
+  border:1px solid #e5edf5;border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 7px 24px rgba(16,43,80,.055);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),
+  box-shadow .35s ease,border-color .35s ease;
+}
+.card::before{
+  content:"";position:absolute;inset:0 auto auto 0;width:100%;height:4px;
+  background:linear-gradient(90deg,var(--blue),var(--gold));
+  transform:scaleX(0);transform-origin:left;transition:transform .35s ease;
+}
+.card:hover{
+  transform:translateY(-9px);
+  box-shadow:0 20px 38px rgba(16,43,80,.13);border-color:#c9dced;
+}
+.card:hover::before{transform:scaleX(1)}
+.card-number{
+  display:inline-grid;place-items:center;width:48px;height:48px;
+  border-radius:13px;background:var(--light);color:var(--blue);
+  font-size:15px;font-weight:900;
+  transition:background .3s ease,color .3s ease,transform .3s ease;
+}
+.card:hover .card-number{
+  background:var(--navy);color:var(--gold-light);
+  transform:rotate(-7deg) scale(1.06);
+}
+.card h3{color:var(--navy);font-size:18px;margin:19px 0 9px}
+.card p{color:var(--gray);font-size:14px;line-height:1.8}
+
+/* PARTNERS */
+.partner-band{
+  overflow:hidden;padding:20px 0 28px;margin-bottom:28px;
+  border-top:1px solid #e3ebf3;border-bottom:1px solid #e3ebf3;
+  background:rgba(255,255,255,.65);
+}
+.partner-track{
+  display:flex;width:max-content;gap:14px;
+  animation:marquee 48s linear infinite;
+}
+.partner-band:hover .partner-track{animation-play-state:paused}
+.partner-chip{
+  display:flex;align-items:center;gap:10px;white-space:nowrap;
+  padding:11px 17px;background:#fff;border:1px solid #e1eaf3;
+  border-radius:999px;color:var(--navy);font-size:12px;font-weight:750;
+}
+.partner-chip::before{
+  content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);
+}
+.partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.partner{
+  min-height:100px;padding:19px;background:#fff;
+  border:1px solid #e1eaf3;border-radius:11px;
+  font-size:13px;color:var(--gray);
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.partner:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 24px rgba(16,43,80,.09);border-color:#c4d8ea;
+}
+.partner strong{display:block;color:var(--navy);font-size:14px;margin-bottom:4px}
+
+/* PUBLISHING */
+.journal-box{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:58px 35px;border-radius:20px;text-align:center;color:#fff;
+  background:linear-gradient(120deg,var(--navy-deep),#174d7d 70%,#1769aa);
+  box-shadow:var(--shadow);
+}
+.journal-box::after{
+  content:"JPSSRC";position:absolute;z-index:-1;right:-20px;bottom:-55px;
+  color:rgba(255,255,255,.045);
+  font-size:clamp(90px,17vw,190px);line-height:1;
+  font-weight:900;letter-spacing:-10px;
+}
+.journal-box h3{font-size:clamp(24px,3vw,31px);margin-bottom:12px}
+.journal-box p{max-width:740px;margin:0 auto;color:#dce8f5}
+.journal-divider{
+  width:55px;height:3px;background:var(--gold);
+  margin:28px auto;border-radius:5px;
+}
+.journal-box .btn{margin-top:25px}
+
+/* CONTACT */
+.contact-info p{margin-bottom:19px;color:#526176}
+.contact-info strong{color:var(--navy)}
+.contact-info a{color:var(--blue);font-weight:650}
+.contact-info a:hover{text-decoration:underline}
+.contact-card{
+  display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;
+  padding:16px;border:1px solid #e3ebf3;border-radius:12px;background:#fff;
+}
+.contact-icon{
+  flex:0 0 38px;height:38px;display:grid;place-items:center;
+  border-radius:10px;background:var(--light);color:var(--blue);font-weight:900;
+}
+.contact-card strong{display:block;color:var(--navy);font-size:13px}
+.contact-card span,.contact-card a{font-size:14px}
+.contact-cta{
+  display:flex;flex-direction:column;justify-content:center;
+  background:var(--light);border-left-color:var(--blue);
+}
+.contact-cta p{color:var(--gray)}
+
+/* FOOTER */
+footer{background:#091d35;color:#fff;padding:38px 20px 25px;text-align:center}
+footer h3{font-size:18px;margin-bottom:5px}
+footer p{color:#c6d4e3;margin:5px;font-size:12px}
+.footer-line{
+  width:min(650px,90%);height:1px;
+  background:rgba(255,255,255,.14);margin:22px auto;
+}
+.back-to-top{
+  position:fixed;right:22px;bottom:22px;z-index:900;
+  width:46px;height:46px;display:grid;place-items:center;
+  border:0;border-radius:50%;background:var(--gold);
+  color:var(--navy);font-size:20px;font-weight:900;cursor:pointer;
+  box-shadow:0 8px 22px rgba(16,43,80,.2);
+  opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:.25s ease;
+}
+.back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.back-to-top:hover{transform:translateY(-4px)}
+
+/* SCROLL ANIMATIONS */
+.reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.10s}
+.reveal-delay-2{transition-delay:.20s}
+.reveal-delay-3{transition-delay:.30s}
+
+@keyframes rise{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes glow{
+  from{opacity:.45;transform:translate(-50%,-50%) scale(.88)}
+  to{opacity:.9;transform:translate(-50%,-50%) scale(1.12)}
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-18px)}
+}
+@keyframes scrollDot{
+  0%{opacity:0;transform:translateY(0)}
+  40%{opacity:1}
+  100%{opacity:0;transform:translateY(10px)}
+}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* RESPONSIVE */
+@media(max-width:980px){
+  .navbar{min-height:76px}
+  nav{gap:13px}
+  nav a{font-size:12px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .partners{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .navbar{width:calc(100% - 32px)}
+  .menu-toggle{display:flex}
+  nav{
+    position:fixed;top:76px;left:0;right:0;bottom:0;z-index:999;
+    display:flex;flex-direction:column;align-items:stretch;gap:0;
+    padding:18px 25px 35px;background:rgba(255,255,255,.98);
+    transform:translateX(100%);transition:transform .3s ease;
+  }
+  nav.open{transform:translateX(0)}
+  nav a{padding:15px 5px;font-size:16px;border-bottom:1px solid #edf1f5}
+  nav a::after{display:none}
+  .hero{min-height:610px;padding:90px 22px 105px}
+  .hero h1{letter-spacing:-1.3px}
+  section{padding:72px 22px}
+  .about-grid,.vision-grid,.contact-grid{grid-template-columns:1fr}
+  .section-heading{margin-bottom:36px}
+}
+@media(max-width:560px){
+  .container{width:min(100% - 36px,1160px)}
+  .brand img{width:43px;height:43px}
+  .brand-name{font-size:12px;max-width:230px}
+  .brand-name small{font-size:9px}
+  .hero{min-height:590px}
+  .eyebrow{font-size:9px;letter-spacing:2px;gap:7px}
+  .eyebrow::before,.eyebrow::after{width:14px}
+  .hero h1{font-size:clamp(36px,11vw,49px)}
+  .hero p{font-size:14px}
+  .hero-actions{
+    flex-direction:column;align-items:stretch;
+    width:min(100%,290px);margin:30px auto 0;
+  }
+  .btn{width:100%}
+  .cards,.partners{grid-template-columns:1fr}
+  .card{min-height:0}
+  .expertise-list{grid-template-columns:1fr}
+  .highlight,.vision-grid .highlight{padding:24px}
+  .journal-box{padding:42px 22px}
+  .back-to-top{right:15px;bottom:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
-
 <body>
+<div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
 
 <header>
-<div class="navbar">
-  <a href="#home" class="brand">
-    <!-- Upload your official logo as logo.png in the repository -->
-    <img src="logo.png" alt="JPSSRC Logo"
-         onerror="this.style.display='none'">
-    <span class="brand-name">
-      DR.JPS Statistical and Research Consultancy
-      <small>JPSSRC</small>
-    </span>
-  </a>
+  <div class="navbar">
+    <a href="#home" class="brand" aria-label="JPSSRC home">
+      <img src="logo.png" alt="JPSSRC Logo" onerror="this.style.display='none'">
+      <span class="brand-name">
+        DR.JPS Statistical and Research Consultancy
+        <small>JPSSRC</small>
+      </span>
+    </a>
 
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#vision">Vision & Mission</a>
-    <a href="#services">Services</a>
-    <a href="#partners">Partners</a>
-    <a href="#publishing">Publishing</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</div>
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation menu"
+      aria-expanded="false" aria-controls="siteNav">
+      <span></span>
+    </button>
+
+    <nav id="siteNav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#vision">Vision &amp; Mission</a>
+      <a href="#services">Services</a>
+      <a href="#partners">Partners</a>
+      <a href="#publishing">Publishing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 
+<!-- HOME -->
 <section class="hero" id="home">
-<div class="hero-content">
-  <div class="eyebrow">RESEARCH • CONSULTANCY • PUBLISHING</div>
-  <h1>Empowering Societal Growth through a Knowledge-Sharing Platform</h1>
-  <p>
-    DR.JPS Statistical and Research Consultancy (JPSSRC) is committed
-    to advancing research excellence, innovation, professional growth,
-    and evidence-based development through collaborative partnerships
-    and knowledge-sharing initiatives.
-  </p>
-  <a href="#services" class="btn">Explore Our Services</a>
-</div>
-</section>
+  <div class="hero-glow"></div>
+  <span class="floating-dot dot-one" aria-hidden="true"></span>
+  <span class="floating-dot dot-two" aria-hidden="true"></span>
+  <span class="floating-dot dot-three" aria-hidden="true"></span>
 
-<section id="about">
-<div class="container">
-  <h2 class="section-title">About JPSSRC</h2>
-  <p class="section-subtitle">
-    Advancing knowledge, strengthening institutions, and empowering
-    communities through research and innovation.
-  </p>
-
-  <div class="about-grid">
-    <div class="about-text">
-      <p>
-        DR.JPS Statistical and Research Consultancy (JPSSRC) is a
-        legally registered private research and publishing firm in
-        the Philippines, established in 2021.
-      </p>
-      <p>
-        The firm is dedicated to advancing societal development
-        through research, innovation, and technology. It works with
-        international partner experts from leading universities
-        worldwide, providing multidisciplinary expertise through
-        its research consultancy, publishing, and professional
-        training services.
-      </p>
-      <p>
-        JPSSRC promotes knowledge sharing, evidence-based policy
-        development, institutional capacity building, and sustainable
-        research advancement.
-      </p>
+  <div class="hero-content">
+    <div class="eyebrow">
+      Research <span>•</span> Consultancy <span>•</span> Publishing
     </div>
 
-    <div class="highlight">
-      <h3>Our Areas of Expertise</h3>
-      <p>Humanities and Social Sciences</p>
-      <p>Statistics and Mathematics</p>
-      <p>Language Education</p>
-      <p>Environmental Management</p>
-      <p>Applied Sciences</p>
-    </div>
-  </div>
+    <h1>
+      Empowering Societal Growth through a
+      <em>Knowledge-Sharing</em> Platform
+    </h1>
 
-  <div class="credentials">
-    <div class="credential">DTI Registered</div>
-    <div class="credential">BIR Registered</div>
-    <div class="credential">PhilGEPS Registered</div>
-    <div class="credential">NBDB Accredited</div>
-  </div>
-</div>
-</section>
-
-<section class="light-section" id="vision">
-<div class="container">
-  <h2 class="section-title">Our Vision and Mission</h2>
-  <p class="section-subtitle">
-    Our guiding principles toward research excellence and societal development.
-  </p>
-
-  <div class="vision-grid">
-    <div class="highlight">
-      <h3>Our Vision</h3>
-      <p>
-        To be a leading consulting, publishing, and research firm
-        at the forefront of driving societal development through
-        innovative solutions, research excellence, and technology
-        integration—making a positive impact on individuals,
-        organizations, and communities.
-      </p>
-    </div>
-
-    <div class="highlight">
-      <h3>Our Mission</h3>
-      <p>
-        Our mission is to provide comprehensive research, consulting,
-        publishing, and innovation services across diverse disciplines,
-        empowering clients to make informed decisions and catalyze
-        positive change.
-      </p>
-      <br>
-      <p>
-        We aim to assist institutions—including local government
-        units (LGUs), academic organizations, and private entities—in
-        developing data-driven, research-based policies and establishing
-        sustainable research programs that strengthen their accreditation
-        and global competitiveness.
-      </p>
-      <br>
-      <p>
-        Through collaborative partnerships and international linkages,
-        JPSSRC is committed to advancing knowledge, fostering research
-        culture, and contributing to the continuous improvement of
-        institutional research systems for societal development.
-      </p>
-    </div>
-  </div>
-</div>
-</section>
-
-<section id="services">
-<div class="container">
-  <h2 class="section-title">Our Services</h2>
-  <p class="section-subtitle">
-    Comprehensive professional services designed to support
-    researchers, academic institutions, organizations, and communities.
-  </p>
-
-  <div class="cards">
-    <div class="card">
-      <div class="number">01</div>
-      <h3>Research Consultancy</h3>
-      <p>
-        Research development, statistical analysis, research
-        methodology, data interpretation, institutional research,
-        and evidence-based policy development.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="number">02</div>
-      <h3>Publishing Services</h3>
-      <p>
-        Scholarly publishing initiatives, manuscript development,
-        publication support, editorial services, and research
-        dissemination.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="number">03</div>
-      <h3>Professional Training</h3>
-      <p>
-        Short-term training programs, seminars, workshops, and
-        masterclass sessions led by distinguished international
-        experts.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="number">04</div>
-      <h3>Institutional Development</h3>
-      <p>
-        Research capacity building, research program development,
-        institutional improvement, and data-driven planning.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="number">05</div>
-      <h3>Knowledge-Sharing Initiatives</h3>
-      <p>
-        Collaborative programs, international linkages, and
-        multidisciplinary learning opportunities.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="number">06</div>
-      <h3>Innovation and Technology</h3>
-      <p>
-        Technology-supported initiatives and innovative solutions
-        that strengthen research systems and organizational capacity.
-      </p>
-    </div>
-  </div>
-</div>
-</section>
-
-<section class="light-section" id="partners">
-<div class="container">
-  <h2 class="section-title">Our International Partner Experts</h2>
-  <p class="section-subtitle">
-    JPSSRC works with multidisciplinary experts and academic
-    professionals from the Philippines and other countries.
-  </p>
-
-  <div class="partners">
-    <div class="partner"><strong>Dr. Sushil Kumar Maurya</strong>GNIOT MBA Institute, India</div>
-    <div class="partner"><strong>Dr. P. Shanmugha Priya</strong>Sri Krishna College of Technology, India</div>
-    <div class="partner"><strong>Dr. Allan Jay A. Esteban</strong>Central Luzon State University, Philippines</div>
-    <div class="partner"><strong>Dr. A. S. Sochipem Zimik</strong>Sunchon National University, South Korea</div>
-    <div class="partner"><strong>Dr. Ray Ferdinand M. Gagani</strong>Cebu Normal University, Philippines</div>
-    <div class="partner"><strong>Dr. Kaouther Ard haoui</strong>University of Gabes, Tunisia</div>
-    <div class="partner"><strong>Dr. Rudy F. Daling</strong>North Eastern Mindanao State University, Philippines</div>
-    <div class="partner"><strong>Dr. Ramesh Prasad Adhikary</strong>Tribhuvan University, Nepal</div>
-    <div class="partner"><strong>Dr. Alexander G. Killip Jr.</strong>Benguet State University, Philippines</div>
-    <div class="partner"><strong>Assoc. Prof. Ardrian D. Malangen</strong>Dr. Carlos S. Lanting College, Philippines</div>
-    <div class="partner"><strong>Dr. Vinay Raikwar</strong>Barkatullah University, India</div>
-    <div class="partner"><strong>Dr. Rogelio C. Sala Jr.</strong>Cebu Technological University, Philippines</div>
-    <div class="partner"><strong>Dr. Shweta Kulshrestha</strong>HLM Group of Institutions, India</div>
-    <div class="partner"><strong>Dr. Sili Rout</strong>Model Degree College, Odisha, India</div>
-    <div class="partner"><strong>Dr. Glen Villonez</strong>Department of Education, Philippines</div>
-    <div class="partner"><strong>Jerome Villagarcia Aler, PhD (c)</strong>Camarines Norte State College, Philippines</div>
-    <div class="partner"><strong>Dr. Amir Khan Ahmed</strong>Krishnaguru Adhyatmika University, India</div>
-    <div class="partner"><strong>Dr. John Alezander Gobai</strong>University of Padjadjaran, Indonesia</div>
-    <div class="partner"><strong>Michael G. Doman ais, PhD (c)</strong>DepEd Sorsogon City, Philippines</div>
-    <div class="partner"><strong>Dr. Isagani Mirador Tano</strong>Quezon City University, Philippines</div>
-    <div class="partner"><strong>Dr. Pooja A. Kapoor</strong>GNIOT Institute of Management Studies, India</div>
-  </div>
-</div>
-</section>
-
-<section id="publishing">
-<div class="container">
-  <div class="journal-box">
-    <h3>JPSSRC Publishing</h3>
     <p>
-      JPSSRC supports scholarly and creative publication initiatives
-      that promote knowledge dissemination, research excellence,
-      and wider academic engagement.
+      DR.JPS Statistical and Research Consultancy (JPSSRC) is committed
+      to advancing research excellence, innovation, professional growth,
+      and evidence-based development through collaborative partnerships
+      and knowledge-sharing initiatives.
     </p>
-    <br>
-    <h3>Frontier Literary Journal</h3>
-    <p>
-      A creative and literary publication under JPSSRC Publishing,
-      providing a platform for poetry, short fiction, essays,
-      creative nonfiction, and other literary works.
-    </p>
-    <a class="btn"
-       href="https://sites.google.com/view/frontierliteraryjournal/home"
-       target="_blank" rel="noopener">
-       Visit Frontier Literary Journal
-    </a>
-  </div>
-</div>
-</section>
 
-<section class="light-section" id="contact">
-<div class="container">
-  <h2 class="section-title">Connect with JPSSRC</h2>
-  <p class="section-subtitle">
-    Let us work together in advancing research, innovation,
-    institutional development, and knowledge sharing.
-  </p>
-
-  <div class="contact-grid">
-    <div class="contact-info">
-      <p><strong>Business Name:</strong><br>
-      DR.JPS Statistical and Research Consultancy (JPSSRC)</p>
-
-      <p><strong>Email:</strong><br>
-      <a href="mailto:jpssrc2021@gmail.com">jpssrc2021@gmail.com</a></p>
-
-      <p><strong>Mobile:</strong><br>
-      +63 977-883-3026</p>
-
-      <p><strong>Office Address:</strong><br>
-      Purok 2, Brgy. Pagsangahan, Basud,
-      Camarines Norte, Region V-Bicol,
-      Philippines 4608</p>
-    </div>
-
-    <div class="highlight">
-      <h3>Schedule a Consultation</h3>
-      <p>
-        For inquiries, partnerships, research consultancy,
-        publishing, training programs, and other professional
-        engagements, please contact our team.
-      </p>
-      <a href="mailto:jpssrc2021@gmail.com" class="btn">
-        Send Us an Email
+    <div class="hero-actions">
+      <a href="#services" class="btn btn-gold">
+        Explore Our Services <span aria-hidden="true">→</span>
+      </a>
+      <a href="#about" class="btn btn-outline">
+        Discover JPSSRC
       </a>
     </div>
   </div>
-</div>
+
+  <div class="scroll-cue" aria-hidden="true">
+    <i></i> Scroll to explore
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-kicker">Who We Are</span>
+      <h2 class="section-title">About JPSSRC</h2>
+      <p class="section-subtitle">
+        Advancing knowledge, strengthening institutions, and empowering
+        communities through research and innovation.
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          DR.JPS Statistical and Research Consultancy (JPSSRC) is a
+          legally registered private research and publishing firm in
+          the Philippines, established in 2021.
+        </p>
+
+        <p>
+          The firm is dedicated to advancing societal development
+          through research, innovation, and technology. It works with
+          international partner experts from leading universities
+          worldwide, providing multidisciplinary expertise through
+          its research consultancy, publishing, and professional
+          training services.
+        </p>
+
+        <p>
+          JPSSRC promotes knowledge sharing, evidence-based policy
+          development, institutional capacity building, and sustainable
+          research advancement.
+        </p>
+      </div>
+
+      <div class="highlight reveal reveal-delay-1">
+        <h3>Our Areas of Expertise</h3>
+        <ul class="expertise-list">
+          <li>Humanities and Social Sciences</li>
+          <li>Statistics and Mathematics</li>
+          <li>Language Education</li>
+          <li>Environmental Management</li>
+          <li>Applied Sciences</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="credentials reveal">
+      <span class="credential">DTI Registered</span>
+      <span class="credential">BIR Registered</span>
+      <span class="credential">PhilGEPS Registered</span>
+      <span class="credential">NBDB Accredited</span>
+    </div>
+  </div>
+</section>
+
+<!-- VISION AND MISSION -->
+<section class="light-section" id="vision">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-kicker">Our Direction</span>
+      <h2 class="section-title">Our Vision and Mission</h2>
+      <p class="section-subtitle">
+        Our guiding principles toward research excellence and
+        societal development.
+      </p>
+    </div>
+
+    <div class="vision-grid">
+      <div class="highlight reveal">
+        <h3>Our Vision</h3>
+        <p>
+          To be a leading consulting, publishing, and research firm
+          at the forefront of driving societal development through
+          innovative solutions, research excellence, and technology
+          integration—making a positive impact on individuals,
+          organizations, and communities.
+        </p>
+      </div>
+
+      <div class="highlight reveal reveal-delay-1">
+        <h3>Our Mission</h3>
+        <p>
+          Our mission is to provide comprehensive research, consulting,
+          publishing, and innovation services across diverse disciplines,
+          empowering clients to make informed decisions and catalyze
+          positive change.
+        </p>
+        <br>
+        <p>
+          We aim to assist institutions—including local government
+          units (LGUs), academic organizations, and private entities—in
+          developing data-driven, research-based policies and establishing
+          sustainable research programs that strengthen their accreditation
+          and global competitiveness.
+        </p>
+        <br>
+        <p>
+          Through collaborative partnerships and international linkages,
+          JPSSRC is committed to advancing knowledge, fostering research
+          culture, and contributing to the continuous improvement of
+          institutional research systems for societal development.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-kicker">What We Do</span>
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-subtitle">
+        Comprehensive professional services designed to support
+        researchers, academic institutions, organizations, and communities.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card reveal">
+        <span class="card-number">01</span>
+        <h3>Research Consultancy</h3>
+        <p>
+          Research development, statistical analysis, research methodology,
+          data interpretation, institutional research, and evidence-based
+          policy development.
+        </p>
+      </article>
+
+      <article class="card reveal reveal-delay-1">
+        <span class="card-number">02</span>
+        <h3>Publishing Services</h3>
+        <p>
+          Scholarly publishing initiatives, manuscript development,
+          publication support, editorial services, and research dissemination.
+        </p>
+      </article>
+
+      <article class="card reveal reveal-delay-2">
+        <span class="card-number">03</span>
+        <h3>Professional Training</h3>
+        <p>
+          Short-term training programs, seminars, workshops, and masterclass
+          sessions led by distinguished international experts.
+        </p>
+      </article>
+
+      <article class="card reveal">
+        <span class="card-number">04</span>
+        <h3>Institutional Development</h3>
+        <p>
+          Research capacity building, research program development,
+          institutional improvement, and data-driven planning.
+        </p>
+      </article>
+
+      <article class="card reveal reveal-delay-1">
+        <span class="card-number">05</span>
+        <h3>Knowledge-Sharing Initiatives</h3>
+        <p>
+          Collaborative programs, international linkages, and
+          multidisciplinary learning opportunities.
+        </p>
+      </article>
+
+      <article class="card reveal reveal-delay-2">
+        <span class="card-number">06</span>
+        <h3>Innovation and Technology</h3>
+        <p>
+          Technology-supported initiatives and innovative solutions
+          that strengthen research systems and organizational capacity.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- INTERNATIONAL PARTNERS -->
+<section class="light-section" id="partners">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-kicker">Global Collaboration</span>
+      <h2 class="section-title">Our International Partner Experts</h2>
+      <p class="section-subtitle">
+        JPSSRC works with multidisciplinary experts and academic
+        professionals from the Philippines and other countries.
+      </p>
+    </div>
+  </div>
+
+  <div class="partner-band reveal" aria-label="Partner experts">
+    <div class="partner-track" id="partnerTrack">
+      <span class="partner-chip">Dr. Sushil Kumar Maurya</span>
+      <span class="partner-chip">Dr. P. Shanmugha Priya</span>
+      <span class="partner-chip">Dr. Allan Jay A. Esteban</span>
+      <span class="partner-chip">Dr. A. S. Sochipem Zimik</span>
+      <span class="partner-chip">Dr. Ray Ferdinand M. Gagani</span>
+      <span class="partner-chip">Dr. Kaouther Ard haoui</span>
+      <span class="partner-chip">Dr. Rudy F. Daling</span>
+      <span class="partner-chip">Dr. Ramesh Prasad Adhikary</span>
+      <span class="partner-chip">Dr. Alexander G. Killip Jr.</span>
+      <span class="partner-chip">Assoc. Prof. Ardrian D. Malangen</span>
+      <span class="partner-chip">Dr. Vinay Raikwar</span>
+      <span class="partner-chip">Dr. Rogelio C. Sala Jr.</span>
+      <span class="partner-chip">Dr. Shweta Kulshrestha</span>
+      <span class="partner-chip">Dr. Sili Rout</span>
+      <span class="partner-chip">Dr. Glen Villonez</span>
+      <span class="partner-chip">Jerome Villagarcia Aler, PhD (c)</span>
+      <span class="partner-chip">Dr. Amir Khan Ahmed</span>
+      <span class="partner-chip">Dr. John Alezander Gobai</span>
+      <span class="partner-chip">Michael G. Doman ais, PhD (c)</span>
+      <span class="partner-chip">Dr. Isagani Mirador Tano</span>
+      <span class="partner-chip">Dr. Pooja A. Kapoor</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="partners">
+      <div class="partner reveal">
+        <strong>Dr. Sushil Kumar Maurya</strong>
+        GNIOT MBA Institute, India
+      </div>
+      <div class="partner reveal reveal-delay-1">
+        <strong>Dr. P. Shanmugha Priya</strong>
+        Sri Krishna College of Technology, India
+      </div>
+      <div class="partner reveal reveal-delay-2">
+        <strong>Dr. Allan Jay A. Esteban</strong>
+        Central Luzon State University, Philippines
+      </div>
+      <div class="partner reveal">
+        <strong>Dr. A. S. Sochipem Zimik</strong>
+        Sunchon National University, South Korea
+      </div>
+      <div class="partner reveal reveal-delay-1">
+        <strong>Dr. Ray Ferdinand M. Gagani</strong>
+        Cebu Normal University, Philippines
+      </div>
+      <div class="partner reveal reveal-delay-2">
+        <strong>Dr. Kaouther Ard haoui</strong>
+        University of Gabes, Tunisia
+      </div>
+      <div class="partner reveal">
+        <strong>Dr. Rudy F. Daling</strong>
+        North Eastern Mindanao State University, Philippines
+      </div>
+      <div class="partner reveal reveal-delay-1">
+        <strong>Dr. Ramesh Prasad Adhikary</strong>
+        Tribhuvan University, Nepal
+      </div>
+      <div class="partner reveal reveal-delay-2">
+        <strong>Dr. Alexander G. Killip Jr.</strong>
+        Benguet State University, Philippines
+      </div>
+      <div class="partner reveal">
+        <strong>Assoc. Prof. Ardrian D. Malangen</strong>
+        Dr. Carlos S. Lanting College, Philippines
+      </div>
+      <div class="partner reveal reveal-delay-1">
+        <strong>Dr. Vinay Raikwar</strong>
+        Barkatullah University, India
+      </div>
+      <div class="partner reveal reveal-delay-2">
+        <strong>Dr. Rogelio C. Sala Jr.</strong>
+        Cebu Technological University, Philippines
+      </div>
+      <div class="partner reveal">
+        <strong>Dr. Shweta Kulshrestha</strong>
+        HLM Group of Institutions, India
+      </div>
+      <div class="partner reveal reveal-delay-1">
+        <strong>Dr. Sili Rout</strong>
+        Model Degree College, Odisha, India
+      </div>
+      <div class="partner reveal reveal-delay-2">
+        <strong>Dr. Glen Villonez</strong>
+        Department of Education, Philippines
+      </div>
+      <div class="partner reveal">
+        <strong>Jerome Villagarcia Aler, PhD (c)</strong>
+        Camarines Norte State College, Philippines
+      </div>
+      <div class="partner reveal reveal-delay-1">
+        <strong>Dr. Amir Khan Ahmed</strong>
+        Krishnaguru Adhyatmika University, India
+      </div>
+      <div class="partner reveal reveal-delay-2">
+        <strong>Dr. John Alezander Gobai</strong>
+        University of Padjadjaran, Indonesia
+      </div>
+      <div class="partner reveal">
+        <strong>Michael G. Doman ais, PhD (c)</strong>
+        DepEd Sorsogon City, Philippines
+      </div>
+      <div class="partner reveal reveal-delay-1">
+        <strong>Dr. Isagani Mirador Tano</strong>
+        Quezon City University, Philippines
+      </div>
+      <div class="partner reveal reveal-delay-2">
+        <strong>Dr. Pooja A. Kapoor</strong>
+        GNIOT Institute of Management Studies, India
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLISHING -->
+<section id="publishing">
+  <div class="container">
+    <div class="journal-box reveal">
+      <span class="section-kicker" style="color:#f6c76e">
+        Knowledge Dissemination
+      </span>
+
+      <h3>JPSSRC Publishing</h3>
+      <p>
+        JPSSRC supports scholarly and creative publication initiatives
+        that promote knowledge dissemination, research excellence,
+        and wider academic engagement.
+      </p>
+
+      <div class="journal-divider"></div>
+
+      <h3>Frontier Literary Journal</h3>
+      <p>
+        A creative and literary publication under JPSSRC Publishing,
+        providing a platform for poetry, short fiction, essays,
+        creative nonfiction, and other literary works.
+      </p>
+
+      <a class="btn btn-gold"
+         href="https://sites.google.com/view/frontierliteraryjournal/home"
+         target="_blank" rel="noopener">
+        Visit Frontier Literary Journal
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="light-section" id="contact">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-kicker">Let's Connect</span>
+      <h2 class="section-title">Connect with JPSSRC</h2>
+      <p class="section-subtitle">
+        Let us work together in advancing research, innovation,
+        institutional development, and knowledge sharing.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-card">
+          <span class="contact-icon" aria-hidden="true">@</span>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:jpssrc2021@gmail.com">jpssrc2021@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-icon" aria-hidden="true">☎</span>
+          <div>
+            <strong>Mobile</strong>
+            <a href="tel:+639778833026">+63 977-883-3026</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-icon" aria-hidden="true">⌖</span>
+          <div>
+            <strong>Office Address</strong>
+            <span>
+              Purok 2, Brgy. Pagsangahan, Basud, Camarines Norte,
+              Region V-Bicol, Philippines 4608
+            </span>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-icon" aria-hidden="true">▣</span>
+          <div>
+            <strong>Business Name</strong>
+            <span>
+              DR.JPS Statistical and Research Consultancy (JPSSRC)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight contact-cta reveal reveal-delay-1">
+        <h3>Schedule a Consultation</h3>
+        <p>
+          For inquiries, partnerships, research consultancy,
+          publishing, training programs, and other professional
+          engagements, please contact our team.
+        </p>
+
+        <a href="mailto:jpssrc2021@gmail.com?subject=JPSSRC%20Consultation%20Inquiry"
+           class="btn btn-gold">
+          Send Us an Email <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
 </section>
 
 </main>
@@ -572,9 +947,139 @@ footer p { color: #c6d4e3; margin: 5px; }
   <h3>DR.JPS Statistical and Research Consultancy</h3>
   <p>JPSSRC | Established 2021</p>
   <p>Empowering Societal Growth through a Knowledge-Sharing Platform</p>
-  <p>© 2026 JPSSRC. All Rights Reserved.</p>
+  <div class="footer-line"></div>
+  <p>© <span id="currentYear">2026</span> JPSSRC. All Rights Reserved.</p>
 </footer>
+
+<button class="back-to-top" id="backToTop"
+        aria-label="Back to top" title="Back to top">↑</button>
+        <script>
+// MOBILE NAVIGATION
+const menuToggle = document.getElementById('menuToggle');
+const siteNav = document.getElementById('siteNav');
+
+function closeMenu() {
+  siteNav.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.setAttribute('aria-label', 'Open navigation menu');
+  document.body.classList.remove('menu-open');
+}
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+
+  menuToggle.setAttribute('aria-expanded', String(!isOpen));
+  menuToggle.setAttribute(
+    'aria-label',
+    isOpen ? 'Open navigation menu' : 'Close navigation menu'
+  );
+
+  siteNav.classList.toggle('open', !isOpen);
+  document.body.classList.toggle('menu-open', !isOpen);
+});
+
+siteNav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', closeMenu);
+});
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 760) closeMenu();
+});
+
+
+// SCROLL REVEAL ANIMATIONS
+const revealItems = document.querySelectorAll('.reveal');
+
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: '0px 0px -35px 0px'
+    }
+  );
+
+  revealItems.forEach(item => revealObserver.observe(item));
+
+} else {
+  revealItems.forEach(item => item.classList.add('is-visible'));
+}
+
+
+// CONTINUOUS PARTNER CAROUSEL
+const partnerTrack = document.getElementById('partnerTrack');
+
+if (partnerTrack) {
+  partnerTrack.innerHTML += partnerTrack.innerHTML;
+}
+
+
+// READING PROGRESS AND BACK-TO-TOP
+const progress = document.getElementById('readingProgress');
+const backToTop = document.getElementById('backToTop');
+
+const navLinks = [...document.querySelectorAll('#siteNav a')];
+const sections = [...document.querySelectorAll('main section[id]')];
+
+function updateOnScroll() {
+  const scrollable =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const percent = scrollable > 0
+    ? (window.scrollY / scrollable) * 100
+    : 0;
+
+  progress.style.width = percent + '%';
+
+  backToTop.classList.toggle(
+    'visible',
+    window.scrollY > 450
+  );
+
+  let current = 'home';
+
+  sections.forEach(section => {
+    if (window.scrollY >= section.offsetTop - 150) {
+      current = section.id;
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.toggle(
+      'active',
+      link.getAttribute('href') === '#' + current
+    );
+  });
+}
+
+window.addEventListener('scroll', updateOnScroll, {
+  passive: true
+});
+
+updateOnScroll();
+
+
+// BACK-TO-TOP BUTTON
+backToTop.addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+});
+
+
+// AUTOMATIC COPYRIGHT YEAR
+document.getElementById('currentYear').textContent =
+  new Date().getFullYear();
+
+</script>
 
 </body>
 </html>
-
