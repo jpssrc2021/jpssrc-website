@@ -198,6 +198,23 @@ collections:
       - { label: "Featured on Homepage", name: "featured", widget: "boolean", default: false, required: false }
       - { label: "Activity Highlights and Narrative", name: "body", widget: "markdown", required: false }
 
+
+  - name: "testimonials"
+    label: "Client Testimonials and Reviews"
+    folder: "content/testimonials"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    summary: "{{title}} — {{review_date}}"
+    sortable_fields: ["title", "review_date"]
+    fields:
+      - { label: "Reviewer Display Name", name: "title", widget: "string" }
+      - { label: "Review Date (as displayed)", name: "review_date", widget: "string", required: false }
+      - { label: "Original Facebook Reviews Page", name: "source_url", widget: "string", default: "https://www.facebook.com/profile.php?id=61566920926546&sk=reviews", required: false }
+      - { label: "Display Order", name: "display_order", widget: "number", value_type: "int", required: false }
+      - { label: "Client Review (retain original wording)", name: "body", widget: "markdown" }
+
   - name: "publications"
     label: "Publications"
     folder: "content/publications"
