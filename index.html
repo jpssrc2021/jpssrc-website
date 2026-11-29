@@ -483,6 +483,7 @@ footer p{color:#c6d4e3;margin:5px;font-size:12px}
       <a href="#services">Services</a>
       <a href="#partners">Partners</a>
       <a href="#publishing">Publishing</a>
+      <a href="#recent-activities">Recent Activities</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -872,6 +873,20 @@ footer p{color:#c6d4e3;margin:5px;font-size:12px}
   </div>
 </section>
 
+<!-- RECENT ACTIVITIES -->
+<section class="light-section" id="recent-activities">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-kicker">What We Have Accomplished</span>
+      <h2 class="section-title">Recent Activities</h2>
+      <p class="section-subtitle">A look back at JPSSRC's completed activities, engagements, and milestones.</p>
+    </div>
+    <div class="cards" id="recentActivitiesGrid" aria-live="polite">
+      <p class="section-subtitle">Loading recent activities…</p>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section class="light-section" id="contact">
   <div class="container">
@@ -1011,6 +1026,133 @@ if ('IntersectionObserver' in window) {
 } else {
   revealItems.forEach(item => item.classList.add('is-visible'));
 }
+
+
+
+// RECENT ACTIVITIES — loads CMS entries from the public GitHub repository
+(async function loadRecentActivities() {
+  const grid = document.getElementById('recentActivitiesGrid');
+  if (!grid) return;
+  const api = 'https://api.github.com/repos/jpssrc2021/jpssrc-website/contents/content/recent-activities?ref=main';
+  const escapeHTML = value => String(value || '').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[ch]));
+  const field = (source, key) => {
+    const match = source.match(new RegExp('^' + key + ':\\s*(.*)
+const partnerTrack = document.getElementById('partnerTrack');
+
+if (partnerTrack) {
+  partnerTrack.innerHTML += partnerTrack.innerHTML;
+}
+
+
+// READING PROGRESS AND BACK-TO-TOP
+const progress = document.getElementById('readingProgress');
+const backToTop = document.getElementById('backToTop');
+
+const navLinks = [...document.querySelectorAll('#siteNav a')];
+const sections = [...document.querySelectorAll('main section[id]')];
+
+function updateOnScroll() {
+  const scrollable =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const percent = scrollable > 0
+    ? (window.scrollY / scrollable) * 100
+    : 0;
+
+  progress.style.width = percent + '%';
+
+  backToTop.classList.toggle(
+    'visible',
+    window.scrollY > 450
+  );
+
+  let current = 'home';
+
+  sections.forEach(section => {
+    if (window.scrollY >= section.offsetTop - 150) {
+      current = section.id;
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.toggle(
+      'active',
+      link.getAttribute('href') === '#' + current
+    );
+  });
+}
+
+window.addEventListener('scroll', updateOnScroll, {
+  passive: true
+});
+
+updateOnScroll();
+
+
+// BACK-TO-TOP BUTTON
+backToTop.addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+});
+
+
+// AUTOMATIC COPYRIGHT YEAR
+document.getElementById('currentYear').textContent =
+  new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
+, 'm'));
+    return match ? match[1].trim().replace(/^["']|["']$/g, '') : '';
+  };
+  try {
+    const response = await fetch(api, {headers:{Accept:'application/vnd.github+json'}});
+    if (!response.ok) throw new Error('Could not retrieve activity entries');
+    const files = (await response.json()).filter(file => file.type === 'file' && file.name.endsWith('.md'));
+    const entries = await Promise.all(files.map(async file => {
+      const rawResponse = await fetch(file.download_url);
+      if (!rawResponse.ok) return null;
+      const source = await rawResponse.text();
+      const parts = source.match(/^---\\s*\\n([\\s\\S]*?)\\n---\\s*\\n?([\\s\\S]*)$/);
+      if (!parts) return null;
+      const meta = parts[1], body = parts[2];
+      return {
+        title: field(meta,'title') || file.name.replace(/\\.md$/,'').replace(/-/g,' '),
+        date: field(meta,'activity_date'),
+        category: field(meta,'category'),
+        location: field(meta,'location'),
+        summary: field(meta,'summary') || body.replace(/[#*_>\\[\\]]/g,' ').replace(/\\s+/g,' ').trim().slice(0,220),
+        image: field(meta,'image'),
+        featured: field(meta,'featured').toLowerCase() === 'true'
+      };
+    }));
+    const valid = entries.filter(Boolean).sort((a,b) => new Date(b.date || 0) - new Date(a.date || 0));
+    if (!valid.length) {
+      grid.innerHTML = '<p class="section-subtitle">Recent activities will be featured here as completed activities are added through the JPSSRC Content Manager.</p>';
+      return;
+    }
+    grid.innerHTML = valid.slice(0,6).map((item,index) => {
+      const date = item.date ? new Date(item.date).toLocaleDateString('en-PH',{year:'numeric',month:'long',day:'numeric'}) : '';
+      const image = item.image ? '<img src="' + escapeHTML(item.image) + '" alt="' + escapeHTML(item.title) + '" loading="lazy" style="width:100%;height:190px;object-fit:cover;border-radius:10px;margin:0 0 16px">' : '';
+      return '<article class="card reveal' + (index%3 ? ' reveal-delay-'+(index%3) : '') + '">' +
+        image + (item.category ? '<span class="section-kicker">' + escapeHTML(item.category) + '</span>' : '') +
+        '<h3>' + escapeHTML(item.title) + '</h3>' +
+        (date ? '<p><strong>' + escapeHTML(date) + '</strong></p>' : '') +
+        (item.location ? '<p>' + escapeHTML(item.location) + '</p>' : '') +
+        '<p>' + escapeHTML(item.summary) + '</p></article>';
+    }).join('');
+    grid.querySelectorAll('.reveal').forEach(item => item.classList.add('is-visible'));
+  } catch (error) {
+    grid.innerHTML = '<p class="section-subtitle">Recent activities are temporarily unavailable. Please check back later.</p>';
+    console.error('JPSSRC recent activities:', error);
+  }
+})();
 
 
 // CONTINUOUS PARTNER CAROUSEL
