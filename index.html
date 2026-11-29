@@ -577,6 +577,16 @@ footer p{color:#c6d4e3;margin:5px;font-size:12px}
   }
   .reveal{opacity:1;transform:none}
 }
+
+/* DESKTOP NAV REFINEMENT: compact labels to balance the added logo */
+@media(min-width:761px){
+  .navbar{width:calc(100% - 40px);gap:12px}
+  .brand{flex:0 1 auto;min-width:0;gap:8px}
+  .brand img{width:42px;height:42px;object-fit:contain}
+  .brand-name{font-size:13px;letter-spacing:-.4px;white-space:nowrap}
+  nav#siteNav{flex:1 1 auto;justify-content:flex-end;gap:clamp(7px,.75vw,12px);min-width:0}
+  nav#siteNav a{font-size:11px;white-space:nowrap;padding-left:0;padding-right:0}
+}
 </style>
 </head>
 <body>
@@ -601,12 +611,12 @@ footer p{color:#c6d4e3;margin:5px;font-size:12px}
     <nav id="siteNav" aria-label="Main navigation">
       <a href="#home">Home</a>
       <a href="#about">About</a>
+      <a href="#recent-activities">Recent Activities</a>
       <a href="#vision">Vision &amp; Mission</a>
       <a href="#services">Services</a>
-      <a href="#core-team">Core Team</a>
       <a href="#partners">Partners</a>
       <a href="#publishing">Publishing</a>
-      <a href="#recent-activities">Recent Activities</a>
+      <a href="#core-team">Core Team</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -706,6 +716,20 @@ footer p{color:#c6d4e3;margin:5px;font-size:12px}
       <span class="credential">BIR Registered</span>
       <span class="credential">PhilGEPS Registered</span>
       <span class="credential">NBDB Accredited</span>
+    </div>
+  </div>
+</section>
+
+<!-- RECENT ACTIVITIES -->
+<section class="light-section" id="recent-activities">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-kicker">What We Have Accomplished</span>
+      <h2 class="section-title">Recent Activities</h2>
+      <p class="section-subtitle">A look back at JPSSRC's completed activities, engagements, and milestones.</p>
+    </div>
+    <div class="cards" id="recentActivitiesGrid" aria-live="polite">
+      <p class="section-subtitle">Loading recent activities…</p>
     </div>
   </div>
 </section>
@@ -810,20 +834,6 @@ footer p{color:#c6d4e3;margin:5px;font-size:12px}
         <h3>Public Opinion, Market, and Community Research Services</h3>
         <p>Research services focused on public opinion, markets, and communities.</p>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- JPSSRC CORE TEAM -->
-<section class="light-section" id="core-team">
-  <div class="container">
-    <div class="section-heading reveal">
-      <span class="section-kicker">The People Behind JPSSRC</span>
-      <h2 class="section-title">JPSSRC Core Team</h2>
-      <p class="section-subtitle">Meet the team members helping lead and support JPSSRC's initiatives.</p>
-    </div>
-    <div class="team-grid" id="coreTeamGrid" aria-live="polite">
-      <p class="section-subtitle">Loading core team profiles…</p>
     </div>
   </div>
 </section>
@@ -991,16 +1001,16 @@ footer p{color:#c6d4e3;margin:5px;font-size:12px}
   </div>
 </section>
 
-<!-- RECENT ACTIVITIES -->
-<section class="light-section" id="recent-activities">
+<!-- JPSSRC CORE TEAM -->
+<section class="light-section" id="core-team">
   <div class="container">
     <div class="section-heading reveal">
-      <span class="section-kicker">What We Have Accomplished</span>
-      <h2 class="section-title">Recent Activities</h2>
-      <p class="section-subtitle">A look back at JPSSRC's completed activities, engagements, and milestones.</p>
+      <span class="section-kicker">The People Behind JPSSRC</span>
+      <h2 class="section-title">JPSSRC Core Team</h2>
+      <p class="section-subtitle">Meet the team members helping lead and support JPSSRC's initiatives.</p>
     </div>
-    <div class="cards" id="recentActivitiesGrid" aria-live="polite">
-      <p class="section-subtitle">Loading recent activities…</p>
+    <div class="team-grid" id="coreTeamGrid" aria-live="polite">
+      <p class="section-subtitle">Loading core team profiles…</p>
     </div>
   </div>
 </section>
