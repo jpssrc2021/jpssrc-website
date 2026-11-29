@@ -1,5 +1,5 @@
 ---
-title: Daryll Vincent P. Petas, MEcon
+title: Daryl Vincent P. Petas, MEcon
 position: Expert Consultant
 photo: /uploads/screenshot-2026-11-29-at-10.11.59 pm.png
 ---
