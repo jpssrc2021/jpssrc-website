@@ -616,6 +616,16 @@ main p{
     text-align:center;
   }
 }
+
+/* CLIENT TESTIMONIALS */
+.testimonials-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:34px}
+.testimonial-card{height:100%;padding:26px;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 28px rgba(16,43,80,.06)}
+.testimonial-stars{color:#e9a83a;letter-spacing:2px;font-size:16px;margin-bottom:12px}
+.testimonial-card blockquote{font-size:15px;line-height:1.8;color:var(--dark);text-align:left;white-space:pre-line}
+.testimonial-author{margin-top:18px;padding-top:14px;border-top:1px solid var(--border);font-weight:800;color:var(--navy)}
+.testimonial-date{font-size:12px;color:var(--gray);font-weight:500}
+.testimonials-action{display:flex;justify-content:center;margin-top:30px}
+@media(max-width:760px){.testimonials-grid{grid-template-columns:1fr}.testimonial-card{padding:21px}}
 </style>
 </head>
 <body>
@@ -863,6 +873,24 @@ main p{
         <h3>Public Opinion, Market, and Community Research Services</h3>
         <p>Research services focused on public opinion, markets, and communities.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- CLIENT TESTIMONIALS -->
+<section class="light-section" id="testimonials">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-kicker">Client Feedback</span>
+      <h2 class="section-title">What Our Clients Say</h2>
+      <p class="section-subtitle">Feedback shared by clients about their experience with JPSSRC's research and statistical services.</p>
+    </div>
+    <div class="testimonials-grid" id="testimonialsGrid" aria-live="polite">
+      <p class="section-subtitle">Loading client testimonials…</p>
+    </div>
+    <div class="testimonials-action">
+      <a class="btn btn-outline" href="https://www.facebook.com/profile.php?id=61566920926546&amp;sk=reviews" target="_blank" rel="noopener">Read More Reviews on Facebook ↗</a>
     </div>
   </div>
 </section>
@@ -1141,7 +1169,7 @@ main p{
   const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const frontmatter=(src,key)=>{const m=src.match(new RegExp('^'+key+':\\s*(.*)$','m'));return m?m[1].trim().replace(/^["']|["']$/g,''):'';};
   async function loadCollection(path,render,emptyText){
-    const target=document.getElementById(path==='core-team'?'coreTeamGrid':'recentActivitiesGrid');if(!target)return;
+    const target=document.getElementById(path==='core-team'?'coreTeamGrid':path==='testimonials'?'testimonialsGrid':'recentActivitiesGrid');if(!target)return;
     try{
       const response=await fetch('https://api.github.com/repos/jpssrc2021/jpssrc-website/contents/content/'+path+'?ref=main',{headers:{Accept:'application/vnd.github+json'}});
       if(!response.ok)throw new Error('Collection unavailable');
@@ -1160,6 +1188,12 @@ main p{
     const avatar=photo?'<img class="team-avatar" src="'+escapeHTML(photo)+'" alt="'+escapeHTML(name)+'" style="object-fit:cover">':'<div class="team-avatar" aria-hidden="true">'+escapeHTML(initials)+'</div>';
     return '<article class="team-card reveal">'+avatar+'<h3>'+escapeHTML(name)+'</h3>'+(role?'<p>'+escapeHTML(role)+'</p>':'')+'</article>';
   },'Core team profiles will appear here as they are added through the JPSSRC Content Manager.');
+  loadCollection('testimonials',item=>{
+    const name=frontmatter(item.meta,'title')||'JPSSRC Client';
+    const date=frontmatter(item.meta,'review_date');
+    const review=item.body.replace(/^\s+|\s+$/g,'');
+    return '<article class="testimonial-card reveal"><div class="testimonial-stars" aria-label="Facebook recommendation">RECOMMENDS</div><blockquote>“'+escapeHTML(review)+'”</blockquote><div class="testimonial-author">'+escapeHTML(name)+'</div>'+(date?'<div class="testimonial-date">'+escapeHTML(date)+'</div>':'')+'</article>';
+  },'Client testimonials will appear here when added through the JPSSRC Content Manager.');
   loadCollection('recent-activities',item=>{
     const title=frontmatter(item.meta,'title')||item.file.name.replace(/\.md$/,'').replace(/-/g,' ');
     const date=frontmatter(item.meta,'activity_date');
