@@ -1,7 +1,7 @@
 ---
-title: "Publishing Services"
+title: "University Research Publication Support"
 category: "Publishing and Copyright Support"
-description: "Scholarly publishing initiatives, manuscript development, publication support, editorial services, and research dissemination."
+description: "Publication support for university research outputs."
 display_order: 2
 ---
-Scholarly publishing initiatives, manuscript development, publication support, editorial services, and research dissemination.
+Publication support for university research outputs.
