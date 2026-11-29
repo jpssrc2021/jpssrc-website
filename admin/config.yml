@@ -170,6 +170,31 @@ collections:
       - { label: "Featured Image", name: "image", widget: "image", required: false }
       - { label: "Event Details", name: "body", widget: "markdown", required: false }
 
+
+  - name: "recent_activities"
+    label: "Recent Activities (Completed)"
+    folder: "content/recent-activities"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    summary: "{{activity_date}} — {{title}}"
+    sortable_fields: ["activity_date", "title"]
+    fields:
+      - { label: "Activity Title", name: "title", widget: "string" }
+      - { label: "Activity Date", name: "activity_date", widget: "datetime" }
+      - { label: "Activity Category", name: "category", widget: "select", options: ["Training / Seminar", "Workshop", "Conference", "Partnership / Meeting", "Research / Consultancy", "Community / LGU Engagement", "Publication / Launch", "Other"], required: false }
+      - { label: "Venue / Platform", name: "location", widget: "string", required: false }
+      - { label: "Short Summary", name: "summary", widget: "text", required: false }
+      - { label: "Featured Photo", name: "image", widget: "image", required: false }
+      - label: "Activity Photo Gallery"
+        name: "gallery"
+        widget: "list"
+        required: false
+        field: { label: "Photo", name: "photo", widget: "image" }
+      - { label: "Featured on Homepage", name: "featured", widget: "boolean", default: false, required: false }
+      - { label: "Activity Highlights and Narrative", name: "body", widget: "markdown", required: false }
+
   - name: "publications"
     label: "Publications"
     folder: "content/publications"
