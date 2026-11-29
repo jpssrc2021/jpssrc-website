@@ -1,7 +1,7 @@
 ---
-title: "Innovation and Technology"
-category: "Other"
-description: "Technology-supported initiatives and innovative solutions that strengthen research systems and organizational capacity."
-display_order: 6
+title: "Copyright and Publication Support Package"
+category: "Publishing and Copyright Support"
+description: "Support package for copyright and publication-related needs."
+display_order: 4
 ---
-Technology-supported initiatives and innovative solutions that strengthen research systems and organizational capacity.
+Support package for copyright and publication-related needs.
