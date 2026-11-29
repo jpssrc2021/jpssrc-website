@@ -377,11 +377,13 @@ footer p{color:#c6d4e3;margin:5px;font-size:12px}
 .back-to-top:hover{transform:translateY(-4px)}
 
 /* SCROLL ANIMATIONS */
+/* Keep page content visible even if scroll animations are unavailable. */
 .reveal{
-  opacity:0;transform:translateY(28px);
-  transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  opacity:1;
+  transform:none;
+  transition:transform .35s ease;
 }
-.reveal.is-visible{opacity:1;transform:translateY(0)}
+.reveal.is-visible{opacity:1;transform:none}
 .reveal-delay-1{transition-delay:.10s}
 .reveal-delay-2{transition-delay:.20s}
 .reveal-delay-3{transition-delay:.30s}
