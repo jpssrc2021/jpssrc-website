@@ -1,7 +1,7 @@
 ---
-title: "Research Consultancy"
+title: "Statistical Analysis and Research Services"
 category: "Research and Statistical Services"
-description: "Research development, statistical analysis, research methodology, data interpretation, institutional research, and evidence-based policy development."
-display_order: 1
+description: "Statistical analysis and research support services."
+display_order: 5
 ---
-Research development, statistical analysis, research methodology, data interpretation, institutional research, and evidence-based policy development.
+Statistical analysis and research support services.
