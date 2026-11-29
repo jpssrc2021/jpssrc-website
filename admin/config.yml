@@ -1,4 +1,3 @@
-
 backend:
   name: turbo-github
   turbo_site_id: c20dcd43-9e63-4cdb-8cbe-5742c6c933fd
@@ -8,6 +7,76 @@ media_folder: "uploads"
 public_folder: "/uploads"
 
 collections:
+  - name: "site_settings"
+    label: "Website Branding and Settings"
+    files:
+      - name: "general"
+        label: "General Website Settings"
+        file: "content/site-settings.yml"
+        fields:
+          - { label: "Website Name", name: "site_name", widget: "string" }
+          - { label: "Short Name", name: "short_name", widget: "string", required: false }
+          - { label: "Tagline", name: "tagline", widget: "string", required: false }
+          - { label: "Logo", name: "logo", widget: "image", required: false }
+          - { label: "Favicon", name: "favicon", widget: "image", required: false }
+          - { label: "Primary Color", name: "primary_color", widget: "string", default: "#102b50", required: false }
+          - { label: "Secondary Color", name: "secondary_color", widget: "string", default: "#1769aa", required: false }
+          - { label: "Accent Color", name: "accent_color", widget: "string", default: "#e9a83a", required: false }
+          - { label: "Hero Background Image", name: "hero_image", widget: "image", required: false }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string", required: false }
+          - { label: "Hero Heading", name: "hero_heading", widget: "string", required: false }
+          - { label: "Hero Highlight Text", name: "hero_highlight", widget: "string", required: false }
+          - { label: "Hero Description", name: "hero_description", widget: "text", required: false }
+          - { label: "Hero Main Button Text", name: "hero_button_text", widget: "string", required: false }
+          - { label: "Hero Main Button Link", name: "hero_button_link", widget: "string", required: false }
+          - { label: "Hero Secondary Button Text", name: "hero_secondary_text", widget: "string", required: false }
+          - { label: "Hero Secondary Button Link", name: "hero_secondary_link", widget: "string", required: false }
+          - { label: "Contact Email", name: "contact_email", widget: "string", required: false }
+          - { label: "Contact Number", name: "contact_number", widget: "string", required: false }
+          - { label: "Office Address", name: "address", widget: "text", required: false }
+          - { label: "Facebook Page", name: "facebook", widget: "string", required: false }
+          - { label: "Google Form URL", name: "google_form_url", widget: "string", required: false }
+          - { label: "Frontier Literary Journal URL", name: "frontier_url", widget: "string", required: false }
+          - { label: "Footer Text", name: "footer_text", widget: "string", required: false }
+
+  - name: "website_information"
+    label: "About, Vision and Mission"
+    files:
+      - name: "general"
+        label: "About and Organizational Information"
+        file: "content/website-information.md"
+        fields:
+          - { label: "About JPSSRC", name: "about", widget: "markdown", required: false }
+          - { label: "About Section Subtitle", name: "about_subtitle", widget: "text", required: false }
+          - { label: "Vision", name: "vision", widget: "markdown", required: false }
+          - { label: "Mission", name: "mission", widget: "markdown", required: false }
+          - label: "Areas of Expertise"
+            name: "expertise"
+            widget: "list"
+            required: false
+            field: { label: "Area", name: "area", widget: "string" }
+          - label: "Business Credentials"
+            name: "credentials"
+            widget: "list"
+            required: false
+            field: { label: "Credential", name: "credential", widget: "string" }
+
+  - name: "services"
+    label: "Services and Consultancy Packages"
+    folder: "content/services"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Service Name", name: "title", widget: "string" }
+      - { label: "Service Category", name: "category", widget: "select", options: ["Research and Statistical Services", "LGU and Barangay Services", "Institutional and University Services", "Publishing and Copyright Support", "Feasibility Study Services", "Training and Professional Development", "Other"], required: false }
+      - { label: "Short Description", name: "description", widget: "text", required: false }
+      - { label: "Service Image / Poster", name: "image", widget: "image", required: false }
+      - { label: "Display Order", name: "display_order", widget: "number", value_type: "int", required: false }
+      - { label: "Target Clients", name: "target_clients", widget: "list", required: false }
+      - { label: "Full Details", name: "body", widget: "markdown", required: false }
+
   - name: "experts"
     label: "Experts and Consultants"
     folder: "content/experts"
@@ -21,16 +90,77 @@ collections:
       - { label: "Academic Title / Current Designation", name: "designation", widget: "string", required: false }
       - { label: "Position / Specialization", name: "position", widget: "string", required: false }
       - { label: "Institution / Organization", name: "institution", widget: "string", required: false }
+      - { label: "Country", name: "country", widget: "string", required: false }
       - { label: "Credentials", name: "credentials", widget: "string", required: false }
       - { label: "Profile Photo", name: "photo", widget: "image", required: false }
       - { label: "Display Order", name: "display_order", widget: "number", value_type: "int", required: false }
       - { label: "Short Biography", name: "body", widget: "markdown", required: false }
 
+  - name: "core_team"
+    label: "JPSSRC Core Team"
+    folder: "content/core-team"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Full Name", name: "title", widget: "string" }
+      - { label: "Official Position", name: "position", widget: "string", required: false }
+      - { label: "Profile Photo", name: "photo", widget: "image", required: false }
+      - { label: "Display Order", name: "display_order", widget: "number", value_type: "int", required: false }
+      - { label: "Biography", name: "body", widget: "markdown", required: false }
+
+  - name: "facilitators"
+    label: "Global Volunteer Facilitators"
+    folder: "content/facilitators"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Full Name", name: "title", widget: "string" }
+      - { label: "Academic Title / Designation", name: "designation", widget: "string", required: false }
+      - { label: "Institution", name: "institution", widget: "string", required: false }
+      - { label: "Country", name: "country", widget: "string", required: false }
+      - { label: "Profile Photo", name: "photo", widget: "image", required: false }
+      - { label: "Display Order", name: "display_order", widget: "number", value_type: "int", required: false }
+      - { label: "Profile Details", name: "body", widget: "markdown", required: false }
+
+  - name: "partners"
+    label: "Institutional Partners and Affiliations"
+    folder: "content/partners"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Partner / Organization Name", name: "title", widget: "string" }
+      - { label: "Country", name: "country", widget: "string", required: false }
+      - { label: "Organization Logo", name: "logo", widget: "image", required: false }
+      - { label: "Website", name: "website", widget: "string", required: false }
+      - { label: "Display Order", name: "display_order", widget: "number", value_type: "int", required: false }
+      - { label: "Notes", name: "body", widget: "markdown", required: false }
+
+  - name: "training_programs"
+    label: "Training Programs and MasterClasses"
+    folder: "content/training-programs"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Program Title", name: "title", widget: "string" }
+      - { label: "Program Type", name: "program_type", widget: "string", required: false }
+      - { label: "Featured Image / Poster", name: "image", widget: "image", required: false }
+      - { label: "Registration Link", name: "registration_link", widget: "string", required: false }
+      - { label: "Display Order", name: "display_order", widget: "number", value_type: "int", required: false }
+      - { label: "Program Details", name: "body", widget: "markdown", required: false }
+
   - name: "events"
     label: "Events and Activities"
     folder: "content/events"
     create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    slug: "{{slug}}"
     extension: "md"
     format: "frontmatter"
     fields:
@@ -38,20 +168,7 @@ collections:
       - { label: "Event Date", name: "date", widget: "datetime" }
       - { label: "Location", name: "location", widget: "string", required: false }
       - { label: "Featured Image", name: "image", widget: "image", required: false }
-      - { label: "Event Details", name: "body", widget: "markdown" }
-
-  - name: "services"
-    label: "Services"
-    folder: "content/services"
-    create: true
-    slug: "{{slug}}"
-    extension: "md"
-    format: "frontmatter"
-    fields:
-      - { label: "Service Name", name: "title", widget: "string" }
-      - { label: "Short Description", name: "description", widget: "text" }
-      - { label: "Service Image", name: "image", widget: "image", required: false }
-      - { label: "Full Details", name: "body", widget: "markdown" }
+      - { label: "Event Details", name: "body", widget: "markdown", required: false }
 
   - name: "publications"
     label: "Publications"
@@ -65,33 +182,33 @@ collections:
       - { label: "Journal / Publisher", name: "publisher", widget: "string", required: false }
       - { label: "Publication Date", name: "date", widget: "datetime", required: false }
       - { label: "Publication Link", name: "link", widget: "string", required: false }
-      - { label: "Description", name: "body", widget: "markdown" }
+      - { label: "Cover / Featured Image", name: "image", widget: "image", required: false }
+      - { label: "Description", name: "body", widget: "markdown", required: false }
 
   - name: "announcements"
     label: "News and Announcements"
     folder: "content/announcements"
     create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    slug: "{{slug}}"
     extension: "md"
     format: "frontmatter"
     fields:
       - { label: "Announcement Title", name: "title", widget: "string" }
       - { label: "Date", name: "date", widget: "datetime" }
       - { label: "Featured Image", name: "image", widget: "image", required: false }
-      - { label: "Announcement Details", name: "body", widget: "markdown" }
+      - { label: "Announcement Details", name: "body", widget: "markdown", required: false }
 
-  - name: "website_information"
-    label: "Website Information"
-    files:
-      - name: "general"
-        label: "General Website Information"
-        file: "content/website-information.md"
-        fields:
-          - { label: "About JPSSRC", name: "about", widget: "markdown", required: false }
-          - { label: "Vision", name: "vision", widget: "text", required: false }
-          - { label: "Mission", name: "mission", widget: "text", required: false }
-          - { label: "Contact Email", name: "contact_email", widget: "string", required: false }
-          - { label: "Contact Number", name: "contact_number", widget: "string", required: false }
-          - { label: "Office Address", name: "address", widget: "text", required: false }
-          - { label: "Facebook Page", name: "facebook", widget: "string", required: false }
-          - { label: "Official Website", name: "website", widget: "string", required: false }
+  - name: "pages"
+    label: "Additional Website Pages"
+    folder: "content/pages"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Page Title", name: "title", widget: "string" }
+      - { label: "Navigation Label", name: "navigation_label", widget: "string", required: false }
+      - { label: "Page Banner", name: "banner", widget: "image", required: false }
+      - { label: "Show in Navigation", name: "show_in_navigation", widget: "boolean", default: true }
+      - { label: "Display Order", name: "display_order", widget: "number", value_type: "int", required: false }
+      - { label: "Page Content", name: "body", widget: "markdown", required: false }
