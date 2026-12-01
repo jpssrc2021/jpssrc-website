@@ -1092,9 +1092,18 @@ main p{
   async function loadCollection(path,render,emptyText){
     const target=document.getElementById(path==='core-team'?'coreTeamGrid':path==='experts'?'expertsGrid':path==='testimonials'?'testimonialsGrid':'recentActivitiesGrid');if(!target)return;
     try{
-      const response=await fetch('https://api.github.com/repos/jpssrc2021/jpssrc-website/contents/content/'+path+'?ref=main',{headers:{Accept:'application/vnd.github+json'}});
-      if(!response.ok)throw new Error('Collection unavailable');
-      const files=(await response.json()).filter(f=>f.type==='file'&&f.name.endsWith('.md'));
+      const collectionFiles={
+        'core-team':['jp-santillan.md','mr-da-petas.md','dr-jv-aler.md','dr-cm-acio.md','ms-ge-abando.md','mr-jm-magsael.md'],
+        'experts':['dr-sushil-kumar-maurya.md','dr-p-shanmugha-priya.md','dr-allan-jay-a-esteban.md','dr-a-s-sochipem-zimik.md','dr-ray-ferdinand-m-gagani.md','dr-kaouther-ard-haoui.md','dr-rudy-f-daling.md','dr-ramesh-prasad-adhikary.md','dr-alexander-g-killip-jr.md','assoc-prof-ardrian-d-malangen.md','dr-rogelio-c-sala-jr.md','dr-shweta-kulshrestha.md','dr-sili-rout.md','dr-glen-villonez.md','daryll-vincent-p-petas-mecon.md','jerome-villagarcia-aler-phd-c.md','dr-amir-khan-ahmed.md','dr-john-alezander-gobai.md','dr-pooja-a-kapoor.md','michael-g-doman-ais-phd-c.md','dr-isagani-mirador-tano.md','dr-vinay-raikwar.md']
+      };
+      let files;
+      if(collectionFiles[path]){
+        files=collectionFiles[path].map(name=>({name,download_url:'https://raw.githubusercontent.com/jpssrc2021/jpssrc-website/main/content/'+path+'/'+name}));
+      }else{
+        const response=await fetch('https://api.github.com/repos/jpssrc2021/jpssrc-website/contents/content/'+path+'?ref=main',{headers:{Accept:'application/vnd.github+json'}});
+        if(!response.ok)throw new Error('Collection unavailable');
+        files=(await response.json()).filter(f=>f.type==='file'&&f.name.endsWith('.md'));
+      }
       const entries=await Promise.all(files.map(async file=>{const res=await fetch(file.download_url);if(!res.ok)return null;const src=await res.text();const body=src.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);if(!body)return null;return {meta:body[1],body:body[2],file};}));
       const valid=entries.filter(Boolean).sort((a,b)=>Number(frontmatter(a.meta,'display_order')||999)-Number(frontmatter(b.meta,'display_order')||999));
       if(path==='core-team'){
