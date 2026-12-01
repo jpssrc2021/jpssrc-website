@@ -284,19 +284,19 @@ section{padding:92px 24px}
 .card p{color:var(--gray);font-size:14px;line-height:1.8}
 
 /* CORE TEAM — centered leadership hierarchy */
-.founder-wrap{display:flex;justify-content:center;margin:0 auto 30px}
-.founder-card{width:min(100%,340px);padding:25px 26px 23px;text-align:center;background:#fff;border:1px solid #e7d4ad;border-top:3px solid var(--gold);border-radius:17px;box-shadow:0 12px 30px rgba(16,43,80,.075)}
-.founder-label{display:inline-block;margin-bottom:13px;padding:5px 12px;border-radius:999px;background:#fbf3e4;color:#8a5a12;font-size:10px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase}
-.founder-card .team-avatar{width:100px;height:100px;margin:0 auto 14px;border-radius:50%;display:block;object-fit:cover;background:linear-gradient(145deg,#eaf2fa,#d8e7f5);border:4px solid #fff;box-shadow:0 0 0 1px #e4c98e}
-.founder-card h3{font-size:20px;color:var(--navy);margin-bottom:5px}
-.founder-card p{font-size:13px;color:var(--gray);line-height:1.55}
-.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;max-width:1050px;margin:0 auto;justify-content:center}
+.founder-wrap{display:flex;justify-content:center;margin:0 auto 26px}
+.founder-card{width:min(100%,310px);padding:22px 24px 20px;text-align:center;background:#fff;border:1px solid #e7d4ad;border-top:3px solid var(--gold);border-radius:17px;box-shadow:0 10px 26px rgba(16,43,80,.065)}
+.founder-label{display:inline-block;margin-bottom:12px;padding:5px 13px;border-radius:999px;background:#fbf3e4;color:#8a5a12;font-size:10px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase}
+.founder-card .team-avatar{width:92px;height:92px;margin:0 auto 12px;border-radius:50%;display:block;object-fit:cover;background:linear-gradient(145deg,#eaf2fa,#d8e7f5);border:4px solid #fff;box-shadow:0 0 0 1px #e4c98e}
+.founder-card h3{font-size:19px;color:var(--navy);margin-bottom:0}
+.team-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;width:min(100%,1160px);margin:0 auto;justify-content:center;align-items:stretch}
 .team-card{background:#fff;border:1px solid #e2eaf2;border-radius:16px;padding:24px 18px;text-align:center;box-shadow:0 7px 22px rgba(16,43,80,.045);transition:transform .3s ease,box-shadow .3s ease}
 .team-card:hover{transform:translateY(-5px);box-shadow:0 15px 30px rgba(16,43,80,.10)}
 .team-avatar{width:88px;height:88px;margin:0 auto 13px;border-radius:50%;display:block;object-fit:cover;background:linear-gradient(145deg,#eaf2fa,#d8e7f5);color:var(--navy);font-size:26px;font-weight:850;border:4px solid #fff;box-shadow:0 0 0 1px #dce6f0}
 .team-card h3{font-size:17px;line-height:1.35;color:var(--navy);margin-bottom:6px;overflow-wrap:anywhere}
 .team-card p{font-size:12px;line-height:1.55;color:var(--gray)}
-@media(max-width:760px){.founder-wrap{margin-bottom:22px}.founder-card{width:min(100%,310px);padding:22px}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.team-card{padding:20px 12px}.team-avatar{width:76px;height:76px}.team-card h3{font-size:15px}.team-card p{font-size:11px}}
+@media(max-width:980px){.team-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}}
+@media(max-width:760px){.founder-wrap{margin-bottom:22px}.founder-card{width:min(100%,300px);padding:21px}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.team-card{padding:20px 12px}.team-avatar{width:76px;height:76px}.team-card h3{font-size:15px}.team-card p{font-size:11px}}
 @media(max-width:420px){.team-grid{grid-template-columns:1fr 1fr}.team-card{padding:17px 9px}.team-avatar{width:68px;height:68px}}
 
 /* EXPERT CONSULTANTS */
@@ -1127,7 +1127,7 @@ main p{
     const photo=frontmatter(item.meta,'photo');
     const initials=name.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
     const avatar=photo?'<img class="team-avatar" src="'+escapeHTML(photo)+'" alt="'+escapeHTML(name)+'" loading="lazy">':'<div class="team-avatar" aria-hidden="true">'+escapeHTML(initials)+'</div>';
-    if(isFounder)return '<article class="founder-card reveal"><span class="founder-label">Chairman &amp; Founder</span>'+avatar+'<h3>'+escapeHTML(name)+'</h3>'+(role?'<p>'+escapeHTML(role)+'</p>':'')+'</article>';
+    if(isFounder)return '<article class="founder-card reveal"><span class="founder-label">Chairman &amp; Founder</span>'+avatar+'<h3>'+escapeHTML(name)+'</h3></article>';
     return '<article class="team-card reveal">'+avatar+'<h3>'+escapeHTML(name)+'</h3>'+(role?'<p>'+escapeHTML(role)+'</p>':'')+'</article>';
   },'Core team profiles will appear here as they are added through the JPSSRC Content Manager.');
   loadCollection('testimonials',item=>{
